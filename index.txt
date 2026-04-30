@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Hệ thống báo giá</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #eef2f7;
+}
+
+.container {
+  max-width: 600px;
+  margin: 50px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+h2 {
+  text-align: center;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>GỬI BÁO GIÁ</h2>
+
+  <input id="ten" placeholder="Tên công ty">
+  <input id="nguoi" placeholder="Người liên hệ">
+  <input id="sdt" placeholder="SĐT">
+  <input id="email" placeholder="Email">
+  <input id="gia" placeholder="Giá báo">
+  <textarea id="nd" placeholder="Nội dung"></textarea>
+
+  <button onclick="gui()">Gửi báo giá</button>
+</div>
+
+<script>
+function gui() {
+  const url = "DÁN_API_VÀO_ĐÂY";
+
+  fetch(url, {
+    method: "POST",
+    body: JSON.stringify({
+      ten_cong_ty: ten.value,
+      nguoi_lien_he: nguoi.value,
+      sdt: sdt.value,
+      email: email.value,
+      gia_bao: gia.value,
+      noi_dung: nd.value
+    })
+  })
+  .then(r=>r.json())
+  .then(() => alert("Gửi thành công!"));
+}
+</script>
+
+</body>
+</html>
